@@ -3,11 +3,15 @@ const express = require('express');
 
 const app = express();
 
-// Configure port
 const PORT = process.env.PORT || 8080;
 
-// Serve static files from public folder
+// Serve static files locally
 app.use(express.static('public'));
+
+// Homepage route
+app.get('/', (req, res) => {
+    res.redirect('/index.html');
+});
 
 // API 1: Cloud Services
 app.get('/api/services', (req, res) => {
